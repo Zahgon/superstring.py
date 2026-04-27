@@ -6,50 +6,22 @@ class SuperStringBase(object):
         pass
 
     def lower(self):
-        if self.length() < SUPERSTRING_MINIMAL_LENGTH:
-            return SuperString(self.to_printable().lower())
-        return SuperStringLower(self)
+        pass
 
     def upper(self):
-        if self.length() < SUPERSTRING_MINIMAL_LENGTH:
-            return SuperString(self.to_printable().upper())
-        return SuperStringUpper(self)
+        pass
 
     def character_at(self, index):
         pass
 
     def split(self, separator=" "):
-        result = []
-        previous = 0
-        for i in range(self.length()):
-            for j in range(len(separator)):
-                if self.character_at(i + j) != separator[j]:
-                    break
-            else:
-                result.append(self.substring(previous, i))
-                previous = i + len(separator)
-        result.append(self.substring(previous))
-        return result
+        pass
 
     def substring(self, start_index, end_index=None):
-        start_index = start_index if start_index is not None else 0
-        end_index = end_index if end_index is not None else self.length()
-        # TODO: assert that start_index < end_index
-        # TODO: what if start_index == end_index
-        if start_index == 0 and end_index == self.length():
-            return self
-        if end_index - start_index < SUPERSTRING_MINIMAL_LENGTH:
-            return SuperString(self.to_printable(start_index, end_index=end_index))
-        return SuperStringSubstring(self, start_index, end_index)
+        pass
 
     def strip(self):
-        for start_index in range(self.length()):
-            if self.character_at(start_index) != ' ':
-                break
-        for end_index in range(self.length() - 1, start_index, -1):
-            if self.character_at(end_index) != ' ':
-                break
-        return self.substring(start_index, end_index + 1)
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
         pass
@@ -78,17 +50,13 @@ class SuperString(SuperStringBase):
         self._content = content
 
     def length(self):
-        if not hasattr(self, '_length'):
-            self._length = len(self._content)
-        return self._length
+        pass
 
     def character_at(self, index):
-        return self._content[index]
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
-        start_index = start_index if start_index is not None else 0
-        end_index = end_index if end_index is not None else self.length()
-        return self._content[start_index:end_index]
+        pass
 
 
 class SuperStringConcatenation(SuperStringBase):
@@ -97,24 +65,13 @@ class SuperStringConcatenation(SuperStringBase):
         self._right = right
 
     def length(self):
-        return self._left.length() + self._right.length()
+        pass
 
     def character_at(self, index):
-        left_len = self._left.length()
-        if index < left_len:
-            return self._left[index]
-        return self._right[index - left_len]
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
-        start_index = start_index if start_index is not None else 0
-        end_index = end_index if end_index is not None else self.length()
-        left_len = self._left.length()
-        if end_index < left_len:
-            return self._left.to_printable(start_index=start_index, end_index=end_index)
-        elif start_index > left_len:
-            return self._right.to_printable(start_index=start_index - left_len, end_index=end_index - left_len)
-        return self._left.to_printable(start_index=start_index) + self._right.to_printable(
-            end_index=end_index - left_len)
+        pass
 
 
 class SuperStringSubstring(SuperStringBase):
@@ -124,22 +81,16 @@ class SuperStringSubstring(SuperStringBase):
         self._end_index = end_index
 
     def length(self):
-        return self._end_index - self._start_index
+        pass
 
     def character_at(self, index):
-        return self._base.character_at(self._start_index + index)
+        pass
 
     def substring(self, start_index, end_index=None):
-        start_index = start_index if start_index is not None else 0
-        end_index = end_index if end_index is not None else self.length()
-        return self._base[self._start_index + start_index:self._start_index + end_index]
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
-        start_index = start_index if start_index is not None else 0
-        end_index = end_index if end_index is not None else self.length()
-        start_index += self._start_index
-        end_index += self._start_index
-        return self._base.to_printable(start_index, end_index=end_index)
+        pass
 
 
 class SuperStringLower(SuperStringBase):
@@ -147,19 +98,19 @@ class SuperStringLower(SuperStringBase):
         self._base = base
 
     def lower(self):
-        return self
+        pass
 
     def upper(self):
-        return self._base.upper()
+        pass
 
     def length(self):
-        return self._base.length()
+        pass
 
     def character_at(self, index):
-        return self._base.character_at(index).lower()
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
-        return self._base.to_printable(start_index, end_index).lower()
+        pass
 
 
 class SuperStringUpper(SuperStringBase):
@@ -167,16 +118,16 @@ class SuperStringUpper(SuperStringBase):
         self._base = base
 
     def lower(self):
-        return self._base.lower()
+        pass
 
     def upper(self):
-        return self
+        pass
 
     def length(self):
-        return self._base.length()
+        pass
 
     def character_at(self, index):
-        return self._base.character_at(index).upper()
+        pass
 
     def to_printable(self, start_index=None, end_index=None):
-        return self._base.to_printable(start_index, end_index).upper()
+        pass
